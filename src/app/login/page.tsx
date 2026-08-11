@@ -1,9 +1,14 @@
 'use client'
 
-import React, { useState, useActionState, startTransition } from 'react'
+import React, { useState, useActionState, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { login, signup } from './actions'
 
-export default function LoginPage() {
+function LoginForm() {
+  const searchParams = useSearchParams()
+  const urlError = searchParams.get('error')
+  const urlSuccess = searchParams.get('success')
+
   const [isSignUp, setIsSignUp] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [successMsg, setSuccessMsg] = useState<string | null>(null)
@@ -38,6 +43,8 @@ export default function LoginPage() {
   )
 
   const isPending = isLoginPending || isSignupPending
+  const displayError = errorMsg || urlError
+  const displaySuccess = successMsg || urlSuccess
 
   const handleToggleMode = () => {
     setIsSignUp(!isSignUp)
@@ -65,8 +72,8 @@ export default function LoginPage() {
         {isSignUp ? 'Create your secure developer workspace' : 'Log in to your private workspace'}
       </p>
 
-      {errorMsg && <div className="auth-message error">{errorMsg}</div>}
-      {successMsg && <div className="auth-message success">{successMsg}</div>}
+      {displayError && <div className="auth-message error">{displayError}</div>}
+      {displaySuccess && <div className="auth-message success">{displaySuccess}</div>}
 
       <form 
         action={isSignUp ? signupAction : loginAction} 
@@ -141,5 +148,17 @@ export default function LoginPage() {
         }
       `}</style>
     </div>
+  )
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={
+      <div className="glass-panel" style={{ width: '100%', maxWidth: '440px', margin: '80px auto', textAlign: 'center', color: 'var(--foreground-muted)' }}>
+        Loading security session...
+      </div>
+    }>
+      <LoginForm />
+    </Suspense>
   )
 }
