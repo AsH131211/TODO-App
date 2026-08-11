@@ -64,7 +64,7 @@ Follow these steps to run the application on your local machine:
 
 ## 🛠️ Production Commands
 
-*   `npm run dev` — Starts the local dev server.
+*   `npm run dev` — Starts the local dev server..
 *   `npm run build` — Compiles and builds the production Next.js application.
 *   `npm run lint` — Runs ESLint checks.
 *   `npm start` — Boots up the built production server.
